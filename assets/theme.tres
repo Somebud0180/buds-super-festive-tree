@@ -1,5 +1,53 @@
 [gd_resource type="Theme" format=3 uid="uid://dd7wh1mgebgfw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y61vb"]
+bg_color = Color(0.8222656, 0.2263224, 0.1309071, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.8691406, 0.8691406, 0.8691406, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5x3i2"]
+bg_color = Color(0.57212424, 0.77734375, 0.27397135, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.1953125, 0.1953125, 0.1953125, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl1kw"]
+bg_color = Color(0.8222656, 0.2263224, 0.1309071, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.1953125, 0.1953125, 0.1953125, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lu33j"]
+bg_color = Color(0.55859375, 0.1537487, 0.088929765, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.1953125, 0.1953125, 0.1953125, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_tbgi4"]
 color = Color(0.8627451, 0.20165591, 0.22740844, 1)
 thickness = 3
@@ -15,6 +63,11 @@ shadow_size = 4
 shadow_offset = Vector2(12, 12)
 
 [resource]
+Button/font_sizes/font_size = 24
+Button/styles/focus = SubResource("StyleBoxFlat_y61vb")
+Button/styles/hover = SubResource("StyleBoxFlat_5x3i2")
+Button/styles/normal = SubResource("StyleBoxFlat_wl1kw")
+Button/styles/pressed = SubResource("StyleBoxFlat_lu33j")
 HSeparator/constants/separation = 72
 HSeparator/styles/separator = SubResource("StyleBoxLine_tbgi4")
 MarginContainer/constants/margin_bottom = 24

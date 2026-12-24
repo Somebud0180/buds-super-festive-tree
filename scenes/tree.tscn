@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://c8vtv88fxae8l" path="res://assets/tree.png" id="1_avsvi"]
 [ext_resource type="Script" uid="uid://cqo58tm8plfx7" path="res://scripts/tree.gd" id="2_viusy"]
 [ext_resource type="PackedScene" uid="uid://cnpulydiv0vdp" path="res://scenes/ornament.tscn" id="2_vplca"]
+[ext_resource type="Script" uid="uid://c2j1qdkvd1cjs" path="res://addons/nine_patch_sprite_2d/nine_patch_sprite_2d.gd" id="3_ake3r"]
+[ext_resource type="Texture2D" uid="uid://dy38nu8lyfbtr" path="res://assets/platform.png" id="4_18mvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_avsvi"]
-size = Vector2(170, 20)
+size = Vector2(173.33333, 16.666653)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vplca"]
 size = Vector2(373.3333, 20)
@@ -33,52 +35,131 @@ position = Vector2(0, -26.666666)
 [node name="Platform1" type="StaticBody2D" parent="Platforms" unique_id=1906725934]
 scale = Vector2(1.2, 1.2)
 
+[node name="NinePatchSprite2D" type="Node2D" parent="Platforms/Platform1" unique_id=288535194]
+position = Vector2(0, 199.72223)
+script = ExtResource("3_ake3r")
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+metadata/_custom_type_script = "uid://c2j1qdkvd1cjs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Platforms/Platform1/NinePatchSprite2D" unique_id=586953588]
+offset_left = -86.666664
+offset_top = -4.166691
+offset_right = 86.66665
+offset_bottom = 12.499996
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+patch_margin_left = 8
+patch_margin_right = 8
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform1" unique_id=1022080679]
-position = Vector2(2.3841858e-07, 199.99998)
+position = Vector2(-3.5762787e-06, 203.88889)
 shape = SubResource("RectangleShape2D_avsvi")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform1" unique_id=336558376]
-
 [node name="Platform2" type="StaticBody2D" parent="Platforms" unique_id=1743923044]
 scale = Vector2(1.2, 1.2)
+
+[node name="NinePatchSprite2D" type="Node2D" parent="Platforms/Platform2" unique_id=614616259]
+position = Vector2(0, 199.72223)
+script = ExtResource("3_ake3r")
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+metadata/_custom_type_script = "uid://c2j1qdkvd1cjs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Platforms/Platform2/NinePatchSprite2D" unique_id=139676322]
+offset_left = -186.66666
+offset_top = -87.50001
+offset_right = 186.66666
+offset_bottom = -67.499985
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2" unique_id=1162960266]
 position = Vector2(0.27777678, 122.77777)
 shape = SubResource("RectangleShape2D_vplca")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform2" unique_id=79270091]
-
 [node name="Platform3" type="StaticBody2D" parent="Platforms" unique_id=1947026689]
 scale = Vector2(1.2, 1.2)
+
+[node name="NinePatchSprite2D" type="Node2D" parent="Platforms/Platform3" unique_id=201779913]
+position = Vector2(7.1525574e-06, 222.5)
+script = ExtResource("3_ake3r")
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+metadata/_custom_type_script = "uid://c2j1qdkvd1cjs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Platforms/Platform3/NinePatchSprite2D" unique_id=1490230346]
+offset_left = -166.66667
+offset_top = -210.27777
+offset_right = 166.66664
+offset_bottom = -190.27774
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3" unique_id=12302938]
 position = Vector2(7.1525574e-06, 22.777767)
 shape = SubResource("RectangleShape2D_tefeu")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform3" unique_id=1494776855]
-
 [node name="Platform4" type="StaticBody2D" parent="Platforms" unique_id=1173068859]
 scale = Vector2(1.2, 1.2)
+
+[node name="NinePatchSprite2D" type="Node2D" parent="Platforms/Platform4" unique_id=1824389439]
+position = Vector2(-0.27777356, 128.05557)
+script = ExtResource("3_ake3r")
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+metadata/_custom_type_script = "uid://c2j1qdkvd1cjs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Platforms/Platform4/NinePatchSprite2D" unique_id=282410428]
+offset_left = -159.72223
+offset_top = -209.16667
+offset_right = 160.27777
+offset_bottom = -189.16664
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform4" unique_id=1555810582]
 position = Vector2(-0.27777356, -71.666664)
 shape = SubResource("RectangleShape2D_tbgi4")
 one_way_collision = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform4" unique_id=2072331614]
-
 [node name="Platform5" type="StaticBody2D" parent="Platforms" unique_id=1192544497]
 scale = Vector2(1.2, 1.2)
+
+[node name="NinePatchSprite2D" type="Node2D" parent="Platforms/Platform5" unique_id=691563760]
+position = Vector2(0.13888693, 36.388912)
+script = ExtResource("3_ake3r")
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+metadata/_custom_type_script = "uid://c2j1qdkvd1cjs"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Platforms/Platform5/NinePatchSprite2D" unique_id=1100871103]
+offset_left = -146.80554
+offset_top = -210.83334
+offset_right = 146.52777
+offset_bottom = -190.83331
+texture = ExtResource("4_18mvg")
+region_rect = Rect2(0, 0, 256, 64)
+patch_margin_left = 8
+patch_margin_right = 8
+axis_stretch_horizontal = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform5" unique_id=399506981]
 position = Vector2(0.13888693, -163.33331)
 shape = SubResource("RectangleShape2D_jyhfs")
 one_way_collision = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform5" unique_id=77440727]
 
 [node name="Ornaments" type="Node2D" parent="." unique_id=154813522]
 position = Vector2(0, -26.666666)

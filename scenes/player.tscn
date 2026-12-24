@@ -83,7 +83,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4vo5"]
-size = Vector2(88, 84)
+size = Vector2(76, 84)
 
 [node name="Player" type="CharacterBody2D" unique_id=1516093487]
 collision_layer = 3
@@ -94,10 +94,11 @@ sprite_frames = SubResource("SpriteFrames_qs82m")
 animation = &"leap"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777842339]
-position = Vector2(0, 8)
+position = Vector2(-2, 8)
 shape = SubResource("RectangleShape2D_c4vo5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=263961512]
 zoom = Vector2(1.5, 1.5)
-limit_bottom = 900
+limit_top = 0
+limit_bottom = 936
 position_smoothing_enabled = true

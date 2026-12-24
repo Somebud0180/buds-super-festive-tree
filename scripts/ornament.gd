@@ -31,7 +31,6 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		return
 	
 	if body is CharacterBody2D:
-		if main.textMessage == textContent:
+		if main.textMessage == textContent && main.textSender == textAuthor:
 			main.textMessage = ""
-		if main.textSender == textAuthor:
 			main.textSender = "Lorem Ipsum"
