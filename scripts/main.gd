@@ -28,6 +28,7 @@ var messageOpen: bool = false:
 func _ready() -> void:
 	Firebase.Auth.signup_succeeded.connect(_on_FirebaseAuth_succeeded)
 	Firebase.Auth.login_anonymous()
+	updateMessageButton()
 	
 	for ornament in get_tree().get_nodes_in_group("Ornaments"):
 		ornament.main = self
@@ -73,7 +74,12 @@ func loadOrnaments() -> void:
 
 func updateMessageButton() -> void:
 	if messageButton != null:
-		messageButton.visible = !textMessage.is_empty()
+		if textMessage.is_empty():
+			messageButton.self_modulate = Color("ffffff00")
+			messageButton.disabled = true
+		else:
+			messageButton.self_modulate = Color("ffffffff")
+			messageButton.disabled = false
 
 func _on_message_button_toggled(toggled_on: bool) -> void:
 	if messageButton != null:
