@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cu22kqghyovcw"]
+
+[ext_resource type="Texture2D" uid="uid://cs8mk5tjly7b5" path="res://assets/kinggodarts-winter-6590863_1280.png" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://c8vtv88fxae8l" path="res://assets/tree.png" id="2_0wfyh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(864, 136)
+
+[node name="Main" type="Node" unique_id=1027312458]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=688555697]
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1978069666]
+position = Vector2(-4, 0.1796081)
+scale = Vector2(1.35625, 1.3592162)
+texture = ExtResource("1_o5qli")
+offset = Vector2(320, 344)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=69642464]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1437522674]
+position = Vector2(432, 868)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2059720574]
+position = Vector2(432, 500)
+texture = ExtResource("2_0wfyh")
