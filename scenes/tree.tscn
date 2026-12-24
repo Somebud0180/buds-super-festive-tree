@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://clp4wjfuqx2qf"]
 
 [ext_resource type="Texture2D" uid="uid://c8vtv88fxae8l" path="res://assets/tree.png" id="1_avsvi"]
+[ext_resource type="Script" uid="uid://cqo58tm8plfx7" path="res://scripts/tree.gd" id="2_viusy"]
 [ext_resource type="PackedScene" uid="uid://cnpulydiv0vdp" path="res://scenes/ornament.tscn" id="2_vplca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_avsvi"]
 size = Vector2(170, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vplca"]
-size = Vector2(360, 20)
+size = Vector2(373.3333, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
 size = Vector2(333.3333, 20)
@@ -18,17 +19,22 @@ size = Vector2(320, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
 size = Vector2(293.3333, 20)
 
-[node name="Tree" type="Sprite2D" unique_id=1320521261]
+[node name="Tree" type="Node2D" unique_id=921768703]
+script = ExtResource("2_viusy")
+
+[node name="Tree" type="Sprite2D" parent="." unique_id=2127668249]
+position = Vector2(0, -60.000008)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("1_avsvi")
 
-[node name="Platforms" type="Node" parent="." unique_id=1770337837]
+[node name="Platforms" type="Node2D" parent="." unique_id=1824083428]
+position = Vector2(0, -26.666666)
 
 [node name="Platform1" type="StaticBody2D" parent="Platforms" unique_id=1906725934]
 scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform1" unique_id=1022080679]
-position = Vector2(0, 240)
+position = Vector2(2.3841858e-07, 199.99998)
 shape = SubResource("RectangleShape2D_avsvi")
 one_way_collision = true
 
@@ -38,7 +44,7 @@ one_way_collision = true
 scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2" unique_id=1162960266]
-position = Vector2(-7.351239e-06, 150)
+position = Vector2(0.27777678, 122.77777)
 shape = SubResource("RectangleShape2D_vplca")
 one_way_collision = true
 
@@ -48,7 +54,7 @@ one_way_collision = true
 scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3" unique_id=12302938]
-position = Vector2(7.1525574e-06, 49.999996)
+position = Vector2(7.1525574e-06, 22.777767)
 shape = SubResource("RectangleShape2D_tefeu")
 one_way_collision = true
 
@@ -58,7 +64,7 @@ one_way_collision = true
 scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform4" unique_id=1555810582]
-position = Vector2(0, -43.333332)
+position = Vector2(-0.27777356, -71.666664)
 shape = SubResource("RectangleShape2D_tbgi4")
 one_way_collision = true
 
@@ -68,37 +74,65 @@ one_way_collision = true
 scale = Vector2(1.2, 1.2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform5" unique_id=399506981]
-position = Vector2(0, -136.66666)
+position = Vector2(0.13888693, -163.33331)
 shape = SubResource("RectangleShape2D_jyhfs")
 one_way_collision = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform5" unique_id=77440727]
 
-[node name="Ornaments" type="Node" parent="." unique_id=1908086526]
+[node name="Ornaments" type="Node2D" parent="." unique_id=154813522]
+position = Vector2(0, -26.666666)
 
 [node name="Ornament1" parent="Ornaments" unique_id=1598641788 instance=ExtResource("2_vplca")]
-position = Vector2(-128, -208)
+position = Vector2(-95.83333, -239.99998)
 
 [node name="Ornament2" parent="Ornaments" unique_id=1209050053 instance=ExtResource("2_vplca")]
-position = Vector2(-44, -208)
+position = Vector2(0.16666436, -239.99998)
 
 [node name="Ornament3" parent="Ornaments" unique_id=2056424408 instance=ExtResource("2_vplca")]
-position = Vector2(44, -208)
+position = Vector2(96.16667, -239.99998)
 
-[node name="Ornament4" parent="Ornaments" unique_id=1073110259 instance=ExtResource("2_vplca")]
-position = Vector2(128, -208)
+[node name="Ornament4" parent="Ornaments" unique_id=990957003 instance=ExtResource("2_vplca")]
+position = Vector2(-128.33333, -130)
 
-[node name="Ornament5" parent="Ornaments" unique_id=990957003 instance=ExtResource("2_vplca")]
-position = Vector2(-160, -96)
+[node name="Ornament5" parent="Ornaments" unique_id=161555172 instance=ExtResource("2_vplca")]
+position = Vector2(-44.33333, -130)
 
-[node name="Ornament6" parent="Ornaments" unique_id=161555172 instance=ExtResource("2_vplca")]
-position = Vector2(-80, -96)
-
-[node name="Ornament7" parent="Ornaments" unique_id=1512217758 instance=ExtResource("2_vplca")]
-position = Vector2(0, -96)
+[node name="Ornament6" parent="Ornaments" unique_id=1512217758 instance=ExtResource("2_vplca")]
+position = Vector2(43.66667, -130)
 
 [node name="Ornament8" parent="Ornaments" unique_id=919977106 instance=ExtResource("2_vplca")]
-position = Vector2(80, -96)
+position = Vector2(127.66667, -130)
 
-[node name="Ornament9" parent="Ornaments" unique_id=466134114 instance=ExtResource("2_vplca")]
-position = Vector2(160, -96)
+[node name="Ornament9" parent="Ornaments" unique_id=1537523746 instance=ExtResource("2_vplca")]
+position = Vector2(-160, -16.666664)
+
+[node name="Ornament10" parent="Ornaments" unique_id=1700032288 instance=ExtResource("2_vplca")]
+position = Vector2(-80, -16.666664)
+
+[node name="Ornament11" parent="Ornaments" unique_id=726421701 instance=ExtResource("2_vplca")]
+position = Vector2(0, -16.666664)
+
+[node name="Ornament12" parent="Ornaments" unique_id=1942249150 instance=ExtResource("2_vplca")]
+position = Vector2(80, -16.666664)
+
+[node name="Ornament13" parent="Ornaments" unique_id=338525685 instance=ExtResource("2_vplca")]
+position = Vector2(160, -16.666664)
+
+[node name="Ornament14" parent="Ornaments" unique_id=1175520461 instance=ExtResource("2_vplca")]
+position = Vector2(-191.66666, 103.33333)
+
+[node name="Ornament15" parent="Ornaments" unique_id=352476994 instance=ExtResource("2_vplca")]
+position = Vector2(-115.66666, 103.33333)
+
+[node name="Ornament16" parent="Ornaments" unique_id=1349526300 instance=ExtResource("2_vplca")]
+position = Vector2(-39.66666, 103.33333)
+
+[node name="Ornament17" parent="Ornaments" unique_id=465222430 instance=ExtResource("2_vplca")]
+position = Vector2(40.33334, 103.33333)
+
+[node name="Ornament18" parent="Ornaments" unique_id=55545115 instance=ExtResource("2_vplca")]
+position = Vector2(116.33334, 103.33333)
+
+[node name="Ornament19" parent="Ornaments" unique_id=729584705 instance=ExtResource("2_vplca")]
+position = Vector2(192.33334, 103.33333)

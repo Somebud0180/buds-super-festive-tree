@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dat2ma8gegsr7" path="res://assets/gift1.png" id="1_uo28b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_65my2"]
-size = Vector2(64, 64)
+size = Vector2(40, 40)
 
-[node name="Ornament" type="Node2D" unique_id=1598641788]
+[node name="Ornament" type="Node2D" unique_id=1598641788 groups=["Ornaments"]]
 script = ExtResource("1_65my2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=384640647]
