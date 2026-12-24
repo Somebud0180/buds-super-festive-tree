@@ -1,0 +1,24 @@
+[gd_resource type="Theme" format=3 uid="uid://dd7wh1mgebgfw"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_tbgi4"]
+color = Color(0.8627451, 0.20165591, 0.22740844, 1)
+thickness = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tefeu"]
+bg_color = Color(1, 0.92404306, 0.7913536, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.39215687)
+shadow_size = 4
+shadow_offset = Vector2(12, 12)
+
+[resource]
+HSeparator/constants/separation = 72
+HSeparator/styles/separator = SubResource("StyleBoxLine_tbgi4")
+MarginContainer/constants/margin_bottom = 24
+MarginContainer/constants/margin_left = 24
+MarginContainer/constants/margin_right = 48
+MarginContainer/constants/margin_top = 24
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_tefeu")

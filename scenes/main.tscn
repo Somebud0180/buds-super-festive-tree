@@ -4,12 +4,26 @@
 [ext_resource type="Texture2D" uid="uid://cs8mk5tjly7b5" path="res://assets/kinggodarts-winter-6590863_1280.png" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://clp4wjfuqx2qf" path="res://scenes/tree.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c10mia3vj7ji" path="res://scenes/player.tscn" id="3_sugp2"]
+[ext_resource type="Theme" uid="uid://dd7wh1mgebgfw" path="res://assets/theme.tres" id="5_tbgi4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
 size = Vector2(2400, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
 size = Vector2(96, 936)
+
+[sub_resource type="SystemFont" id="SystemFont_x2pqw"]
+font_names = PackedStringArray("Sans-Serif")
+
+[sub_resource type="LabelSettings" id="LabelSettings_e8htd"]
+font = SubResource("SystemFont_x2pqw")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lu33j"]
+font = SubResource("SystemFont_x2pqw")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
 
 [node name="Main" type="Node" unique_id=1027312458 groups=["Main"]]
 script = ExtResource("1_jyhfs")
@@ -54,3 +68,80 @@ position = Vector2(644, 538)
 
 [node name="Player" parent="." unique_id=1516093487 instance=ExtResource("3_sugp2")]
 position = Vector2(40, 788)
+
+[node name="Interface" type="CanvasLayer" parent="." unique_id=1401252364]
+
+[node name="UI" type="Control" parent="Interface" unique_id=2112975208]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("5_tbgi4")
+
+[node name="MessageButton" type="Button" parent="Interface/UI" unique_id=621570535]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(192, 44)
+custom_maximum_size = Vector2(420, 72)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 316.0
+offset_top = 852.0
+offset_right = 508.0
+offset_bottom = 896.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -24)
+toggle_mode = true
+text = "Open message"
+
+[node name="Panel" type="PanelContainer" parent="Interface/UI" unique_id=298975798]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 156.0
+offset_top = 119.0
+offset_right = 668.0
+offset_bottom = 785.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Interface/UI/Panel" unique_id=608898476]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/UI/Panel/MarginContainer" unique_id=47386640]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=1981800566]
+layout_mode = 2
+
+[node name="Message" type="Label" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=1285828776]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(24, -12)
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam gravida ligula diam. Sed non pulvinar nulla. Orci varius natoque penatibus et magnis dis parturient montes."
+label_settings = SubResource("LabelSettings_e8htd")
+autowrap_mode = 3
+
+[node name="Sender" type="Label" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=396760262]
+unique_name_in_owner = true
+layout_mode = 2
+text = "— Lorem Ipsum"
+label_settings = SubResource("LabelSettings_lu33j")
+
+[connection signal="toggled" from="Interface/UI/MessageButton" to="." method="_on_message_button_toggled"]
