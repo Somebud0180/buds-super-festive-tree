@@ -68,6 +68,7 @@ Button/styles/focus = SubResource("StyleBoxFlat_y61vb")
 Button/styles/hover = SubResource("StyleBoxFlat_5x3i2")
 Button/styles/normal = SubResource("StyleBoxFlat_wl1kw")
 Button/styles/pressed = SubResource("StyleBoxFlat_lu33j")
+HBoxContainer/constants/separation = 112
 HSeparator/constants/separation = 72
 HSeparator/styles/separator = SubResource("StyleBoxLine_tbgi4")
 MarginContainer/constants/margin_bottom = 24

@@ -4,11 +4,15 @@ extends Node
 @onready var messagePanel = %Panel
 @onready var messageText = %Message
 @onready var messageSender = %Sender
+@onready var audioPlayer = %AudioStreamPlayer
 
+var acc
+var prev_mag = 0.0
 var notebook: FirebaseDatabaseReference
 var gifts: Array[FirebaseResource]
 var giftIndex: int = 1
 var textSender: String = ""
+var joyID: int = 0
 
 var textMessage: String = "":
 	set(value):
@@ -27,6 +31,26 @@ func _ready() -> void:
 	
 	for ornament in get_tree().get_nodes_in_group("Ornaments"):
 		ornament.main = self
+	
+	if Input.get_connected_joypads().size() > 0:
+		joyID = Input.get_connected_joypads()[0]
+		Input.set_joy_motion_sensors_enabled(joyID, true)
+
+func _process(_delta):
+	if OS.get_name() ==  "iOS" || "Android":
+		acc = Input.get_accelerometer()
+	else:
+		acc = Input.get_joy_accelerometer(joyID)
+	var mag = acc.length()
+	if mag > prev_mag + 0.1:
+		var giftsCount = gifts.size()
+		if giftsCount > 0:
+			var randInt = randi_range(1, giftsCount.size())
+			textMessage = gifts[randInt].data.message
+			textSender = gifts[randInt].data.name
+			toggleMessage()
+	
+	prev_mag = mag
 
 func _on_FirebaseAuth_succeeded(_auth):
 	notebook = Firebase.Database.get_database_reference("gifts", {})
@@ -61,3 +85,16 @@ func toggleMessage() -> void:
 		messageText.text = textMessage
 		messageSender.text = "—" + textSender
 		messagePanel.visible = messageOpen
+
+
+func _on_mute_button_toggled(toggled_on: bool) -> void:
+	var tween = get_tree().create_tween()
+	tween.set_ease(Tween.EASE_IN)
+	tween.set_trans(Tween.TRANS_CUBIC)
+	
+	if toggled_on:
+		tween.tween_property(audioPlayer, "volume_db", -80.0, 0.5)
+		return
+	else:
+		tween.tween_property(audioPlayer, "volume_db", -4.0, 0.5)
+		return
