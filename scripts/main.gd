@@ -89,7 +89,7 @@ func loadOrnaments() -> void:
 
 func updateMessageButton() -> void:
 	if messageButton != null:
-		if textMessage.is_empty():
+		if textMessage.is_empty() && !messagePanel.visible:
 			messageButton.self_modulate = Color("ffffff00")
 			messageButton.disabled = true
 		else:

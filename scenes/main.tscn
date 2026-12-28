@@ -19,6 +19,19 @@ size = Vector2(2400, 96)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
 size = Vector2(96, 936)
 
+[sub_resource type="SystemFont" id="SystemFont_x2pqw"]
+font_names = PackedStringArray("Sans-Serif")
+
+[sub_resource type="LabelSettings" id="LabelSettings_e8htd"]
+font = SubResource("SystemFont_x2pqw")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lu33j"]
+font = SubResource("SystemFont_x2pqw")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
 [sub_resource type="InputEventKey" id="InputEventKey_eb6dy"]
 device = -1
 keycode = 69
@@ -43,19 +56,6 @@ pressed = true
 [sub_resource type="Shortcut" id="Shortcut_trceg"]
 events = [SubResource("InputEventKey_trceg"), SubResource("InputEventJoypadButton_trceg")]
 
-[sub_resource type="SystemFont" id="SystemFont_x2pqw"]
-font_names = PackedStringArray("Sans-Serif")
-
-[sub_resource type="LabelSettings" id="LabelSettings_e8htd"]
-font = SubResource("SystemFont_x2pqw")
-font_size = 32
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_lu33j"]
-font = SubResource("SystemFont_x2pqw")
-font_size = 32
-font_color = Color(0, 0, 0, 1)
-
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_nbrcv"]
 shuffle = true
 fade_time = 0.5
@@ -66,6 +66,19 @@ stream_2 = ExtResource("12_trceg")
 
 [node name="Main" type="Node" unique_id=1027312458 groups=["Main"]]
 script = ExtResource("1_jyhfs")
+
+[node name="Background2" type="CanvasLayer" parent="." unique_id=1641493687]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background2" unique_id=844697560]
+z_index = -1
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69411767, 0.79607844, 0.90588236, 1)
 
 [node name="Background" type="Node2D" parent="." unique_id=1549193897]
 
@@ -151,7 +164,6 @@ position = Vector2(1664, 548)
 position = Vector2(424, 792)
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=1401252364]
-follow_viewport_enabled = true
 
 [node name="UI" type="Control" parent="Interface" unique_id=2112975208]
 layout_mode = 3
@@ -164,99 +176,47 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("5_tbgi4")
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="Interface/UI" unique_id=1881851208]
-unique_name_in_owner = true
-z_index = 1
-custom_minimum_size = Vector2(128, 128)
+[node name="MarginContainer" type="MarginContainer" parent="Interface/UI" unique_id=53275126]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -128.0
-offset_right = 128.0
-grow_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(44, -44)
-offset_transform_visual_only = false
-joystick_mode = 1
-joystick_size = 180.0
-tip_size = 90.0
-clampzone_ratio = 2.0
-initial_offset_ratio = Vector2(1, 0)
-action_left = &"move_left"
-action_right = &"move_right"
-action_up = &"jump"
-action_down = &""
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Interface/UI" unique_id=1703158261]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -72.0
 grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 72
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 44
 
-[node name="MessageButton" type="Button" parent="Interface/UI/HBoxContainer" unique_id=621570535]
-unique_name_in_owner = true
-self_modulate = Color(1, 1, 1, 0)
-custom_minimum_size = Vector2(256, 72)
-custom_maximum_size = Vector2(420, 72)
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/UI/MarginContainer" unique_id=148926760]
 layout_mode = 2
-size_flags_horizontal = 3
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, -32)
-offset_transform_visual_only = false
-focus_mode = 0
-disabled = true
-toggle_mode = true
-shortcut = SubResource("Shortcut_85g3d")
-text = "[E] Open message"
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_constants/separation = 44
 
-[node name="MuteButton" type="Button" parent="Interface/UI/HBoxContainer" unique_id=1321672633]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 72)
-custom_maximum_size = Vector2(128, 72)
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="Interface/UI/MarginContainer/VBoxContainer" unique_id=140984945]
 layout_mode = 2
-size_flags_horizontal = 3
-offset_transform_enabled = true
-offset_transform_position = Vector2(-32, -32)
-offset_transform_visual_only = false
-focus_mode = 0
-toggle_mode = true
-button_pressed = true
-shortcut = SubResource("Shortcut_trceg")
-text = "Mute"
+size_flags_horizontal = 17
+size_flags_vertical = 19
+ratio = 0.8
 
-[node name="Panel" type="PanelContainer" parent="Interface/UI" unique_id=298975798]
+[node name="Panel" type="PanelContainer" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer" unique_id=298975798]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(512, 512)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -256.0
-offset_top = -367.0
-offset_right = 256.0
-offset_bottom = 367.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
+size_flags_vertical = 19
 
-[node name="MarginContainer" type="MarginContainer" parent="Interface/UI/Panel" unique_id=608898476]
+[node name="MarginContainer" type="MarginContainer" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer/Panel" unique_id=608898476]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Interface/UI/Panel/MarginContainer" unique_id=47386640]
+[node name="VBoxContainer" type="VBoxContainer" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer/Panel/MarginContainer" unique_id=47386640]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=1981800566]
+[node name="HSeparator" type="HSeparator" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer/Panel/MarginContainer/VBoxContainer" unique_id=1981800566]
 layout_mode = 2
 
-[node name="Message" type="Label" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=1285828776]
+[node name="Message" type="Label" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer/Panel/MarginContainer/VBoxContainer" unique_id=1285828776]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 200)
 layout_mode = 2
@@ -268,11 +228,60 @@ text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam gravida l
 label_settings = SubResource("LabelSettings_e8htd")
 autowrap_mode = 3
 
-[node name="Sender" type="Label" parent="Interface/UI/Panel/MarginContainer/VBoxContainer" unique_id=396760262]
+[node name="Sender" type="Label" parent="Interface/UI/MarginContainer/VBoxContainer/AspectRatioContainer/Panel/MarginContainer/VBoxContainer" unique_id=396760262]
 unique_name_in_owner = true
 layout_mode = 2
 text = "— Lorem Ipsum"
 label_settings = SubResource("LabelSettings_lu33j")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Interface/UI/MarginContainer/VBoxContainer" unique_id=1703158261]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 10
+alignment = 1
+
+[node name="MessageButton" type="Button" parent="Interface/UI/MarginContainer/VBoxContainer/HBoxContainer" unique_id=621570535]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(256, 72)
+custom_maximum_size = Vector2(420, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_visual_only = false
+focus_mode = 0
+disabled = true
+toggle_mode = true
+shortcut = SubResource("Shortcut_85g3d")
+text = "[E] Open message"
+
+[node name="MuteButton" type="Button" parent="Interface/UI/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1321672633]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+custom_maximum_size = Vector2(128, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_visual_only = false
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+shortcut = SubResource("Shortcut_trceg")
+text = "Mute"
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Interface/UI/MarginContainer" unique_id=1881851208]
+unique_name_in_owner = true
+z_index = 1
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+joystick_mode = 1
+joystick_size = 180.0
+tip_size = 90.0
+clampzone_ratio = 1.8
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"jump"
+action_down = &""
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=465603815]
 unique_name_in_owner = true
@@ -280,5 +289,5 @@ stream = SubResource("AudioStreamPlaylist_nbrcv")
 volume_db = -80.0
 autoplay = true
 
-[connection signal="toggled" from="Interface/UI/HBoxContainer/MessageButton" to="." method="_on_message_button_toggled"]
-[connection signal="toggled" from="Interface/UI/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
+[connection signal="toggled" from="Interface/UI/MarginContainer/VBoxContainer/HBoxContainer/MessageButton" to="." method="_on_message_button_toggled"]
+[connection signal="toggled" from="Interface/UI/MarginContainer/VBoxContainer/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
