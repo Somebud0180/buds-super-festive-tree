@@ -12,6 +12,7 @@ var notebook: FirebaseDatabaseReference
 var gifts: Array[FirebaseResource]
 var giftIndex: int = 1
 var textSender: String = ""
+var controllerConnected: bool = false
 var joyID: int = 0
 
 var textMessage: String = "":
@@ -33,15 +34,26 @@ func _ready() -> void:
 	for ornament in get_tree().get_nodes_in_group("Ornaments"):
 		ornament.main = self
 	
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	_update_Controller()
+
+func _on_joy_connection_changed() -> void:
+	_update_Controller()
+
+func _update_Controller() -> void:
 	if Input.get_connected_joypads().size() > 0:
+		controllerConnected = true
 		joyID = Input.get_connected_joypads()[0]
 		Input.set_joy_motion_sensors_enabled(joyID, true)
+	else:
+		controllerConnected = false
 
 func _process(_delta):
-	if OS.get_name() ==  "iOS" || "Android":
-		acc = Input.get_accelerometer()
-	else:
+	if controllerConnected:
 		acc = Input.get_joy_accelerometer(joyID)
+	else:
+		acc = Sensors.get_accelerometer()
+	
 	var mag = acc.length()
 	if mag > prev_mag + 0.1:
 		var giftsCount = gifts.size()

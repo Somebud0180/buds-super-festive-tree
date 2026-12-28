@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://71cebq202mfl"]
+
+[ext_resource type="Script" uid="uid://f61mhrats7aj" path="res://scripts/sensors.gd" id="1_gw0wn"]
+
+[node name="Sensors" type="Node" unique_id=868849758]
+script = ExtResource("1_gw0wn")
