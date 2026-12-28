@@ -102,6 +102,7 @@ func _on_message_button_toggled(toggled_on: bool) -> void:
 		messageButton.text = "[E] Close Message" if messageOpen else "[E] Open Message"
 
 func toggleMessage() -> void:
+	updateMessageButton()
 	if messagePanel != null:
 		messageText.text = textMessage
 		messageSender.text = "—" + textSender
