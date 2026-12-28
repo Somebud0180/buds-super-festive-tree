@@ -5,6 +5,7 @@ extends Node
 @onready var messageText = %Message
 @onready var messageSender = %Sender
 @onready var audioPlayer = %AudioStreamPlayer
+@onready var virtualJoystick = %VirtualJoystick
 
 var acc
 var prev_mag = 0.0
@@ -36,6 +37,8 @@ func _ready() -> void:
 	
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	_update_Controller()
+	
+	virtualJoystick.visible = Sensors.is_touchscreen()
 
 func _on_joy_connection_changed() -> void:
 	_update_Controller()

@@ -151,6 +151,7 @@ position = Vector2(1664, 548)
 position = Vector2(424, 792)
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=1401252364]
+follow_viewport_enabled = true
 
 [node name="UI" type="Control" parent="Interface" unique_id=2112975208]
 layout_mode = 3
@@ -159,9 +160,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme = ExtResource("5_tbgi4")
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="Interface/UI" unique_id=1881851208]
+unique_name_in_owner = true
 z_index = 1
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 1
@@ -183,7 +187,6 @@ action_left = &"move_left"
 action_right = &"move_right"
 action_up = &"jump"
 action_down = &""
-visibility_mode = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Interface/UI" unique_id=1703158261]
 layout_mode = 1

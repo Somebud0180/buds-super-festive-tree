@@ -35,3 +35,6 @@ func get_accelerometer() -> Vector3:
 	var y = JavaScript.eval('acceleration.y')
 	var z = JavaScript.eval('acceleration.z')
 	return Vector3(x, y, z)
+
+func is_touchscreen() -> bool:
+	return DisplayServer.is_touchscreen_available()
