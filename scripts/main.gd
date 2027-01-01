@@ -59,7 +59,7 @@ func _process(_delta):
 	
 	var mag = acc.length()
 	if mag > prev_mag + 0.1:
-		var giftsCount = gifts.size()
+		var giftsCount = gifts.size() - 1
 		if giftsCount > 0:
 			var randInt = randi_range(1, giftsCount.size())
 			textMessage = gifts[randInt].data.message
